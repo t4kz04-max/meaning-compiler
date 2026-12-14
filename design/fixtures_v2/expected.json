@@ -1,0 +1,79 @@
+{
+  "note": "合成モデル。期待結果は仕様の数学的参照値。アプリ動作実績ではない。",
+  "cases": [
+    {
+      "file": "01_missing_sensitive.json",
+      "status": "SENSITIVE",
+      "differenceMin": "-3/20",
+      "differenceMax": "1/4",
+      "leftMin": "9/20",
+      "leftMax": "17/20"
+    },
+    {
+      "file": "02_missing_robust.json",
+      "status": "ROBUST",
+      "differenceMin": "1/100",
+      "differenceMax": "21/100"
+    },
+    {
+      "file": "03_missing_refuted.json",
+      "status": "REFUTED",
+      "differenceMin": "-1/5",
+      "differenceMax": "0/1"
+    },
+    {
+      "file": "04_unknown_coverage.json",
+      "status": "UNKNOWN"
+    },
+    {
+      "file": "05_shared_variable.json",
+      "status": "ROBUST",
+      "differenceMin": "0/1",
+      "differenceMax": "0/1"
+    },
+    {
+      "file": "06_integer_eq.json",
+      "status": "REFUTED",
+      "differenceMin": "-1/2",
+      "differenceMax": "1/2"
+    },
+    {
+      "file": "07_reversal.json",
+      "reversal": true,
+      "leftOverall": "29/110",
+      "rightOverall": "81/110",
+      "leftCommon": "11/20",
+      "rightCommon": "9/20",
+      "commonDiffMin": "1/10",
+      "commonDiffMax": "1/10"
+    },
+    {
+      "file": "08_no_reversal.json",
+      "reversal": false,
+      "leftOverall": "11/20",
+      "rightOverall": "9/20",
+      "leftCommon": "11/20",
+      "rightCommon": "9/20",
+      "commonDiffMin": "1/10",
+      "commonDiffMax": "1/10"
+    },
+    {
+      "file": "09_accidental_equality.json",
+      "equivalence": "NON_EQUIVALENT",
+      "observedLeft": "1/2",
+      "observedRight": "1/2",
+      "exampleAssignment": {
+        "a": 10,
+        "b": 0
+      },
+      "exampleLeft": "1/2",
+      "exampleRight": "1/11"
+    },
+    {
+      "file": "10_value_equivalence.json",
+      "equivalence": "EQUIVALENT",
+      "observedLeft": "3/5",
+      "observedRight": "3/5"
+    }
+  ]
+}

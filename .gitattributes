@@ -1,0 +1,8 @@
+index.html text eol=lf
+MeaningCompiler.html binary
+RUN.md text eol=lf
+START-HERE.txt text eol=lf
+evaluation/*.csv text eol=lf
+evaluation/README.md text eol=lf
+*.zip binary
+*.png binary

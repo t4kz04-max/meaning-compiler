@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "join-correct",
+  "revision": 1,
+  "datasets": [
+    {
+      "id": "cities",
+      "revision": "1",
+      "title": "市人口（合成）",
+      "source": {
+        "kind": "synthetic",
+        "title": "設計用合成例",
+        "url": null,
+        "license": "CC0-1.0",
+        "checkedAt": null,
+        "sha256": null,
+        "status": "confirmed"
+      },
+      "scope": {
+        "time": {
+          "kind": "instant",
+          "start": "2020-10-01",
+          "end": "2020-10-01",
+          "definition": "oct1"
+        },
+        "geo": {
+          "level": "city",
+          "boundaryVersion": "synthetic-v1",
+          "ids": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "grain": "city",
+      "key": [
+        "area"
+      ],
+      "geoColumn": "area",
+      "partition": {
+        "disjoint": "yes",
+        "coverage": "complete",
+        "evidence": "合成例の互いに素・網羅的な対象地区"
+      },
+      "columns": [
+        {
+          "id": "area",
+          "label": "市",
+          "datatype": "string",
+          "role": "geo",
+          "measure": null,
+          "definitionRevision": null,
+          "population": null,
+          "subsetOf": null,
+          "unit": null,
+          "additivity": "unknown",
+          "status": "confirmed",
+          "evidence": "合成データ定義"
+        },
+        {
+          "id": "population",
+          "label": "人口",
+          "datatype": "decimal",
+          "role": "measure",
+          "measure": "population_count",
+          "definitionRevision": "v1",
+          "population": "residents",
+          "subsetOf": null,
+          "unit": "person",
+          "additivity": "additive",
+          "status": "confirmed",
+          "evidence": "合成データ定義"
+        }
+      ],
+      "rows": [
+        {
+          "id": "cities-1",
+          "values": {
+            "area": "A",
+            "population": "100"
+          }
+        },
+        {
+          "id": "cities-2",
+          "values": {
+            "area": "B",
+            "population": "100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schools",
+      "revision": "1",
+      "title": "学校一覧（合成）",
+      "source": {
+        "kind": "synthetic",
+        "title": "設計用合成例",
+        "url": null,
+        "license": "CC0-1.0",
+        "checkedAt": null,
+        "sha256": null,
+        "status": "confirmed"
+      },
+      "scope": {
+        "time": {
+          "kind": "instant",
+          "start": "2020-10-01",
+          "end": "2020-10-01",
+          "definition": "oct1"
+        },
+        "geo": {
+          "level": "city",
+          "boundaryVersion": "synthetic-v1",
+          "ids": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "grain": "school",
+      "key": [
+        "school"
+      ],
+      "geoColumn": "area",
+      "partition": {
+        "disjoint": "yes",
+        "coverage": "complete",
+        "evidence": "合成例の互いに素・網羅的な対象地区"
+      },
+      "columns": [
+        {
+          "id": "school",
+          "label": "学校ID",
+          "datatype": "string",
+          "role": "key",
+          "measure": null,
+          "definitionRevision": null,
+          "population": null,
+          "subsetOf": null,
+          "unit": null,
+          "additivity": "unknown",
+          "status": "confirmed",
+          "evidence": "合成データ定義"
+        },
+        {
+          "id": "area",
+          "label": "市",
+          "datatype": "string",
+          "role": "geo",
+          "measure": null,
+          "definitionRevision": null,
+          "population": null,
+          "subsetOf": null,
+          "unit": null,
+          "additivity": "unknown",
+          "status": "confirmed",
+          "evidence": "合成データ定義"
+        }
+      ],
+      "rows": [
+        {
+          "id": "schools-1",
+          "values": {
+            "school": "S1",
+            "area": "A"
+          }
+        },
+        {
+          "id": "schools-2",
+          "values": {
+            "school": "S2",
+            "area": "A"
+          }
+        },
+        {
+          "id": "schools-3",
+          "values": {
+            "school": "S3",
+            "area": "B"
+          }
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "city-school",
+      "parentDataset": "cities",
+      "childDataset": "schools",
+      "parentKeys": [
+        "area"
+      ],
+      "childKeys": [
+        "area"
+      ],
+      "cardinality": "one_to_many",
+      "status": "confirmed",
+      "evidence": "合成例：学校は一市に属する"
+    }
+  ],
+  "inquiry": {
+    "id": "q1",
+    "queryType": "descriptive",
+    "kind": "total",
+    "comparisonKind": null,
+    "scope": {
+      "time": {
+        "kind": "instant",
+        "start": "2020-10-01",
+        "end": "2020-10-01",
+        "definition": "oct1"
+      },
+      "geo": {
+        "level": "city",
+        "boundaryVersion": "synthetic-v1",
+        "ids": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "otherScope": null,
+    "numerator": {
+      "measure": "population_count",
+      "population": "residents",
+      "definitionRevision": "v1",
+      "unit": "person"
+    },
+    "denominator": null,
+    "grouping": null,
+    "lockedAxes": [
+      "time",
+      "geo",
+      "population",
+      "measure",
+      "denominator",
+      "grouping"
+    ],
+    "note": ""
+  },
+  "plan": {
+    "id": "p1",
+    "primary": {
+      "dataset": "cities",
+      "numeratorColumn": "population",
+      "denominatorColumn": null,
+      "method": "total",
+      "relation": null,
+      "joinMode": "none",
+      "childFilterKeys": [],
+      "scope": {
+        "time": {
+          "kind": "instant",
+          "start": "2020-10-01",
+          "end": "2020-10-01",
+          "definition": "oct1"
+        },
+        "geo": {
+          "level": "city",
+          "boundaryVersion": "synthetic-v1",
+          "ids": [
+            "A",
+            "B"
+          ]
+        }
+      }
+    },
+    "secondary": null
+  }
+}

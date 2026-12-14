@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:meaning-compiler:project:v1",
+  "title": "Meaning Compiler Project v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataset"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "inquiry": {
+      "$ref": "#/$defs/inquiry"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/plan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "datasets",
+    "relations",
+    "inquiry",
+    "plan"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "synthetic",
+            "public",
+            "user"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checkedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "url",
+        "license",
+        "checkedAt",
+        "sha256",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "time": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "instant",
+            "period",
+            "unknown"
+          ]
+        },
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end",
+        "definition"
+      ],
+      "additionalProperties": false
+    },
+    "geo": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "boundaryVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "level",
+        "boundaryVersion",
+        "ids"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "geo": {
+          "$ref": "#/$defs/geo"
+        }
+      },
+      "required": [
+        "time",
+        "geo"
+      ],
+      "additionalProperties": false
+    },
+    "column": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "datatype": {
+          "enum": [
+            "decimal",
+            "string"
+          ]
+        },
+        "role": {
+          "enum": [
+            "key",
+            "geo",
+            "measure",
+            "other"
+          ]
+        },
+        "measure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "definitionRevision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subsetOf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "additivity": {
+          "enum": [
+            "additive",
+            "nonadditive",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "datatype",
+        "role",
+        "measure",
+        "definitionRevision",
+        "population",
+        "subsetOf",
+        "unit",
+        "additivity",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "grain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "geoColumn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partition": {
+          "type": "object",
+          "properties": {
+            "disjoint": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ]
+            },
+            "coverage": {
+              "enum": [
+                "complete",
+                "partial",
+                "unknown"
+              ]
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "disjoint",
+            "coverage",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "title",
+        "source",
+        "scope",
+        "grain",
+        "key",
+        "geoColumn",
+        "partition",
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentDataset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "childDataset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "childKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cardinality": {
+          "enum": [
+            "one_to_many",
+            "one_to_one",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "parentDataset",
+        "childDataset",
+        "parentKeys",
+        "childKeys",
+        "cardinality",
+        "status",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "measure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "population": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "definitionRevision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "measure",
+        "population",
+        "definitionRevision",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "inquiry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "queryType": {
+          "enum": [
+            "descriptive",
+            "causal"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "total",
+            "rate",
+            "group_mean",
+            "comparison"
+          ]
+        },
+        "comparisonKind": {
+          "enum": [
+            "total",
+            "rate",
+            "group_mean",
+            null
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "otherScope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/scope"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerator": {
+          "$ref": "#/$defs/metric"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "grouping": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lockedAxes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "time",
+              "geo",
+              "population",
+              "measure",
+              "denominator",
+              "grouping"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "queryType",
+        "kind",
+        "comparisonKind",
+        "scope",
+        "otherScope",
+        "numerator",
+        "denominator",
+        "grouping",
+        "lockedAxes",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numeratorColumn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "denominatorColumn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "enum": [
+            "total",
+            "ratio_of_sums",
+            "mean_of_group_rates"
+          ]
+        },
+        "relation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joinMode": {
+          "enum": [
+            "none",
+            "expand",
+            "semijoin"
+          ]
+        },
+        "childFilterKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        }
+      },
+      "required": [
+        "dataset",
+        "numeratorColumn",
+        "denominatorColumn",
+        "method",
+        "relation",
+        "joinMode",
+        "childFilterKeys",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary": {
+          "$ref": "#/$defs/branch"
+        },
+        "secondary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/branch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "primary",
+        "secondary"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

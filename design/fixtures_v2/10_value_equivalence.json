@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "id": "10_value_equivalence",
+  "sourceKind": "synthetic",
+  "projectId": null,
+  "revision": null,
+  "planHash": null,
+  "prerequisites": {
+    "typeCompatible": "confirmed",
+    "scopeComparable": "confirmed",
+    "partitionAndCoverage": "confirmed",
+    "fixedDenominators": "confirmed",
+    "independence": "confirmed",
+    "evidence": [
+      "設計用の合成例。区画・定義・独立条件を明示したモデル。実在統計ではない。"
+    ]
+  },
+  "model": {
+    "kind": "equivalence",
+    "groups": [
+      {
+        "id": "a",
+        "k": 5,
+        "n": 10
+      },
+      {
+        "id": "b",
+        "k": 7,
+        "n": 10
+      }
+    ],
+    "leftMethod": "mean_of_group_rates",
+    "rightMethod": "ratio_of_sums"
+  }
+}

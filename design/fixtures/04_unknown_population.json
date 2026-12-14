@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "unknown-population",
+  "revision": 1,
+  "datasets": [
+    {
+      "id": "participation",
+      "revision": "1",
+      "title": "地区の参加率（合成）",
+      "source": {
+        "kind": "synthetic",
+        "title": "設計用合成例",
+        "url": null,
+        "license": "CC0-1.0",
+        "checkedAt": null,
+        "sha256": null,
+        "status": "confirmed"
+      },
+      "scope": {
+        "time": {
+          "kind": "instant",
+          "start": "2020-10-01",
+          "end": "2020-10-01",
+          "definition": "oct1"
+        },
+        "geo": {
+          "level": "district",
+          "boundaryVersion": "synthetic-v1",
+          "ids": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "grain": "district",
+      "key": [
+        "area"
+      ],
+      "geoColumn": "area",
+      "partition": {
+        "disjoint": "yes",
+        "coverage": "complete",
+        "evidence": "合成例の互いに素・網羅的な対象地区"
+      },
+      "columns": [
+        {
+          "id": "area",
+          "label": "地区",
+          "datatype": "string",
+          "role": "geo",
+          "measure": null,
+          "definitionRevision": null,
+          "population": null,
+          "subsetOf": null,
+          "unit": null,
+          "additivity": "unknown",
+          "status": "confirmed",
+          "evidence": "合成データ定義"
+        },
+        {
+          "id": "participants",
+          "label": "参加者",
+          "datatype": "decimal",
+          "role": "measure",
+          "measure": "participant_count",
+          "definitionRevision": "v1",
+          "population": "participants",
+          "subsetOf": null,
+          "unit": "person",
+          "additivity": "additive",
+          "status": "unknown",
+          "evidence": null
+        },
+        {
+          "id": "eligible",
+          "label": "対象者",
+          "datatype": "decimal",
+          "role": "measure",
+          "measure": "eligible_count",
+          "definitionRevision": "v1",
+          "population": "eligible",
+          "subsetOf": null,
+          "unit": "person",
+          "additivity": "additive",
+          "status": "confirmed",
+          "evidence": "合成データ定義"
+        }
+      ],
+      "rows": [
+        {
+          "id": "participation-1",
+          "values": {
+            "area": "A",
+            "participants": "90",
+            "eligible": "100"
+          }
+        },
+        {
+          "id": "participation-2",
+          "values": {
+            "area": "B",
+            "participants": "1",
+            "eligible": "10"
+          }
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "inquiry": {
+    "id": "q1",
+    "queryType": "descriptive",
+    "kind": "rate",
+    "comparisonKind": null,
+    "scope": {
+      "time": {
+        "kind": "instant",
+        "start": "2020-10-01",
+        "end": "2020-10-01",
+        "definition": "oct1"
+      },
+      "geo": {
+        "level": "district",
+        "boundaryVersion": "synthetic-v1",
+        "ids": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "otherScope": null,
+    "numerator": {
+      "measure": "participant_count",
+      "population": "participants",
+      "definitionRevision": "v1",
+      "unit": "person"
+    },
+    "denominator": {
+      "measure": "eligible_count",
+      "population": "eligible",
+      "definitionRevision": "v1",
+      "unit": "person"
+    },
+    "grouping": "district",
+    "lockedAxes": [
+      "time",
+      "geo",
+      "population",
+      "measure",
+      "denominator",
+      "grouping"
+    ],
+    "note": ""
+  },
+  "plan": {
+    "id": "p1",
+    "primary": {
+      "dataset": "participation",
+      "numeratorColumn": "participants",
+      "denominatorColumn": "eligible",
+      "method": "ratio_of_sums",
+      "relation": null,
+      "joinMode": "none",
+      "childFilterKeys": [],
+      "scope": {
+        "time": {
+          "kind": "instant",
+          "start": "2020-10-01",
+          "end": "2020-10-01",
+          "definition": "oct1"
+        },
+        "geo": {
+          "level": "district",
+          "boundaryVersion": "synthetic-v1",
+          "ids": [
+            "A",
+            "B"
+          ]
+        }
+      }
+    },
+    "secondary": null
+  }
+}

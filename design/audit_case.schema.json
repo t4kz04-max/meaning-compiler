@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:meaning-compiler:audit-case:v2",
+  "title": "Audit model (standalone synthetic fixtures or linked validated project model)",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "2.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceKind": {
+      "enum": [
+        "synthetic",
+        "linked_project"
+      ]
+    },
+    "projectId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revision": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "planHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prerequisites": {
+      "type": "object",
+      "properties": {
+        "typeCompatible": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "contradicted"
+          ]
+        },
+        "scopeComparable": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "contradicted"
+          ]
+        },
+        "partitionAndCoverage": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "contradicted"
+          ]
+        },
+        "fixedDenominators": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "contradicted"
+          ]
+        },
+        "independence": {
+          "enum": [
+            "confirmed",
+            "unknown",
+            "contradicted"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "typeCompatible",
+        "scopeComparable",
+        "partitionAndCoverage",
+        "fixedDenominators",
+        "independence",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "bounded_outcome"
+            },
+            "left": {
+              "type": "object",
+              "properties": {
+                "k": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "f": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "u": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "variableId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "k",
+                "f",
+                "u",
+                "n",
+                "variableId"
+              ],
+              "additionalProperties": false
+            },
+            "right": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "k": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "f": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "u": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "variableId": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "k",
+                    "f",
+                    "u",
+                    "n",
+                    "variableId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer"
+                    },
+                    "d": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "n",
+                    "d"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "operator": {
+              "enum": [
+                "gt",
+                "ge",
+                "lt",
+                "le",
+                "eq",
+                "ne"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right",
+            "operator"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "composition"
+            },
+            "strata": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "left": {
+                    "type": "object",
+                    "properties": {
+                      "k": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "k",
+                      "n"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "right": {
+                    "type": "object",
+                    "properties": {
+                      "k": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "k",
+                      "n"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "left",
+                  "right"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "strata"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "equivalence"
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "k": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "k",
+                  "n"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "leftMethod": {
+              "enum": [
+                "ratio_of_sums",
+                "mean_of_group_rates"
+              ]
+            },
+            "rightMethod": {
+              "enum": [
+                "ratio_of_sums",
+                "mean_of_group_rates"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "groups",
+            "leftMethod",
+            "rightMethod"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "sourceKind",
+    "projectId",
+    "revision",
+    "planHash",
+    "prerequisites",
+    "model"
+  ],
+  "additionalProperties": false
+}

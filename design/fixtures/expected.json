@@ -1,0 +1,93 @@
+{
+  "note": "draft は安全に計算できる草案、reference は問いの独立参照。null は未算出。全値は合成。",
+  "cases": [
+    {
+      "file": "01_denominator_wrong.json",
+      "feasibility": "T",
+      "conformity": "F",
+      "draft": "1/2",
+      "reference": "91/110",
+      "diagnosticIncludes": [
+        "E_WEIGHT"
+      ],
+      "expectedAlternatives": null
+    },
+    {
+      "file": "02_denominator_correct.json",
+      "feasibility": "T",
+      "conformity": "T",
+      "draft": "91/110",
+      "reference": "91/110",
+      "diagnosticIncludes": [],
+      "expectedAlternatives": null
+    },
+    {
+      "file": "03_group_mean_correct.json",
+      "feasibility": "T",
+      "conformity": "T",
+      "draft": "1/2",
+      "reference": "1/2",
+      "diagnosticIncludes": [],
+      "expectedAlternatives": null
+    },
+    {
+      "file": "04_unknown_population.json",
+      "feasibility": "U",
+      "conformity": "U",
+      "draft": "91/110",
+      "reference": null,
+      "diagnosticIncludes": [
+        "U_META"
+      ],
+      "expectedAlternatives": null
+    },
+    {
+      "file": "05_join_fanout.json",
+      "feasibility": "T",
+      "conformity": "F",
+      "draft": "300/1",
+      "reference": "200/1",
+      "diagnosticIncludes": [
+        "E_JOIN_FANOUT"
+      ],
+      "expectedAlternatives": null
+    },
+    {
+      "file": "06_join_correct.json",
+      "feasibility": "T",
+      "conformity": "T",
+      "draft": "200/1",
+      "reference": "200/1",
+      "diagnosticIncludes": [],
+      "expectedAlternatives": null
+    },
+    {
+      "file": "07_wrong_year.json",
+      "feasibility": "F",
+      "conformity": "F",
+      "draft": null,
+      "reference": null,
+      "diagnosticIncludes": [
+        "E_TIME"
+      ],
+      "expectedAlternatives": [
+        {
+          "axis": "time",
+          "start": "2020-10-01",
+          "state": "T"
+        }
+      ]
+    },
+    {
+      "file": "08_missing_cell.json",
+      "feasibility": "U",
+      "conformity": "U",
+      "draft": null,
+      "reference": null,
+      "diagnosticIncludes": [
+        "U_CELL"
+      ],
+      "expectedAlternatives": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+evidence/
+test-results/
+node_modules/
+dist/
+.git/
+tests/
+evaluation/
+*.md
+*.txt
+*.zip
+MeaningCompiler.html
